@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Clarify the project's independence and support status.
+
 ## 0.1.0
 
 - Add five Agent Skills for MCP connectivity, dataset setup, query validation, workbook authoring, and embedded Data Agents.
