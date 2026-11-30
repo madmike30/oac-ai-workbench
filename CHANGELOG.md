@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document MCP dataset creation and verification, and invocation of saved OAC Data Agents from Codex with synthetic examples.
 - Document catalog readback after upload timeouts and separate checks for Agent filter context and compound questions.
 - Replace the network example with a synthetic sales opportunity pipeline and a one-command offline demo.
 - Link each skill to the relevant guide section and worked example.

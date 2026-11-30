@@ -28,7 +28,7 @@ Oracle Analytics Cloud (OAC) exposes a data and catalog MCP surface and a separa
 | Goal | Endpoint family | Start with |
 | --- | --- | --- |
 | Discover catalog assets, inspect models, or query data | `/api/mcp` | Search, describe, and a bounded aggregate query |
-| Discover or invoke a saved Data or Research Agent externally | `/api/mcp/agents` | A permitted Agent discovery call on the exact endpoint in the connector README |
+| Discover or invoke a saved Data or Research Agent externally | `/api/mcp/agents` | [Configure the scoped endpoint and invoke a saved Agent from Codex](data-agents.md#run-a-saved-agent-from-codex) |
 | Ask a workbook's embedded Assistant | OAC workbook consumer UI | A question under a mapped workbook filter |
 
 For direct HTTP, follow Oracle's OAuth flow using the approved client identity. Negotiate the protocol version, initialize, send the initialized notification, and retain the returned session ID for subsequent requests as documented. Use a scope-specific Agents endpoint when appropriate. For an Agents route through the local bridge, use the bundle's routing configuration and then verify `tools/list`. Agent visibility in external MCP can require certification and permissions.

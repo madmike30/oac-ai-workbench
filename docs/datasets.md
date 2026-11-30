@@ -10,6 +10,36 @@ Provision enough dimensions to answer the actual questions. For example, keep th
 
 [Create a dataset from a connection](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-dataset-from-connection.html) · [Add a table with a SQL statement](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/add-table-dataset-using-sql-statement.html)
 
+## Create and verify a dataset through MCP
+
+Start on the [data and catalog endpoint](mcp.md#endpoint-and-tool-discovery). Oracle documents dataset creation as a preview capability. Check the tools exposed to your signed-in identity and the input schema for `oracle_analytics-save_catalog_content`. Confirm that it supports dataset creation and the chosen source. Use **Create → Dataset** in OAC when the required capability is unavailable. [Oracle MCP overview](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/access-oracle-analytics-cloud-mcp-server.html) · [MCP permissions](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/permissions-data-catalog-mcp-tools.html)
+
+1. **Resolve the source and destination.** Use `oracle_analytics-search_catalog` to find the existing connection and target folder. When exposed, use `oracle_analytics-browse_connection_objects` to inspect schemas, tables, and columns. Check for an existing dataset with the exact name in the target folder before creating one. Verify the grain, the join keys, and the expected source count and total. [Oracle dataset creation example](https://blogs.oracle.com/analytics/create-oracle-analytics-datasets-through-conversation-with-mcp)
+2. **Create the dataset.** Specify the source tables, selected columns, join type and keys, filters, dataset name, and destination. Call the save tool using the deployed schema and its approval flow. If the save times out, search the exact destination and inspect any matching item before retrying. For a file source, follow the upload mechanism exposed by the deployed tool before calling save. [Oracle MCP safety rules](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/safety-rules.html) · [Synthetic CSV for file-based creation](../examples/sales-pipeline/opportunities.csv)
+3. **Read back the definition.** Resolve the saved item and read `content://catalog/datasets/{id}` when the server and client expose catalog resource reads. Otherwise, inspect the definition in the OAC dataset editor. Compare the sources, joins, columns, filters, and destination with the requested configuration. [Oracle saved definition example](https://blogs.oracle.com/analytics/create-oracle-analytics-datasets-through-conversation-with-mcp)
+4. **Verify the data separately.** Call `oracle_analytics-describe_data` for the saved item. Query row count, distinct opportunity count, null account names, and total pipeline in the defined currency. Use the saved item's returned reference and the analytical query tool available on that endpoint. Compare with independent source totals. Any change in count or amount needs an explanation before downstream use. [Oracle query workflow](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/common-workflows.html)
+
+### Synthetic Opportunities and Accounts example
+
+Use these fabricated rows in two tables on an approved sandbox connection if you want to exercise the join. The existing file-based example is a separate fixture.
+
+| Opportunity ID | Account ID | Status | Currency | Pipeline amount |
+| --- | --- | --- | --- | ---: |
+| O-101 | A-10 | Open | USD | 60,000 |
+| O-102 | A-20 | Open | USD | 40,000 |
+| O-103 | A-99 | Open | USD | 10,000 |
+| O-104 | A-10 | Closed | USD | 500,000 |
+| O-105 | A-20 | Open | EUR | 700,000 |
+
+| Account ID | Account name |
+| --- | --- |
+| A-10 | Juniper Supply |
+| A-20 | Harbor Goods |
+
+> Use the approved sandbox connection to create a dataset named **Open USD Pipeline by Account**. Keep one row per opportunity. Left join Opportunities to Accounts on Account ID, keep the listed business fields, and retain only Open USD opportunities. Save in the approved sandbox folder. Read back the saved definition and reconcile the data with the synthetic source rows.
+
+Expected result is **3 rows, 3 distinct opportunity IDs, $110,000 total, and 1 unmatched account**. The unmatched opportunity contributes $10,000. This catches both a join that drops that row and a join that duplicates an opportunity.
+
 ## Recover database column comments
 
 This read-only Oracle Database query requires access to the source connection. Bind the actual identifier spellings recorded in the dictionary. For ordinary unquoted identifiers this means uppercase values.

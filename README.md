@@ -19,10 +19,10 @@ The examples use fabricated data and a reserved example domain.
 | Skill | Use it to |
 | --- | --- |
 | [oac-connect](.agents/skills/oac-connect/SKILL.md) | Set up and diagnose the connector, identify the endpoint, and inventory available tools. |
-| [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Select a source, create or reuse a governed dataset, and confirm business names, grain, aggregation, and descriptions. |
+| [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Select a source, create a dataset through MCP where available, and verify the saved definition, grain, and totals. |
 | [oac-query-verify](.agents/skills/oac-query-verify/SKILL.md) | Query governed data and independently verify rankings, denominators, and scoped results. |
 | [oac-workbook](.agents/skills/oac-workbook/SKILL.md) | Design, update, save, and verify visualizations, filters, and drill behavior. |
-| [oac-data-agent](.agents/skills/oac-data-agent/SKILL.md) | Index fields, write instructions, bind workbook filters, and evaluate generated answers. |
+| [oac-data-agent](.agents/skills/oac-data-agent/SKILL.md) | Index fields, write instructions, bind workbook filters, invoke a saved Agent from Codex, and verify its answers. |
 
 ### Example request for an AI client
 
