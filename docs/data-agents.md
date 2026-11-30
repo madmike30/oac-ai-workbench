@@ -15,6 +15,8 @@ A native OAC Data Agent uses a selected dataset or subject area. A workbook Assi
 
 Use [the instruction template](../examples/agent-instructions.md). State the intended default scope, filters received from the workbook, and filters the consumer explicitly requests. Keep unrelated customers, statuses, or date ranges at All. A welcome message example does not establish a default filter.
 
+Use Oracle's Agent walkthrough to see how synonyms and supplemental business rules work together. Check the example against the governed fields and definitions in your own dataset before adapting it. [Data Agent walkthrough](https://blogs.oracle.com/analytics/create-and-configure-oracle-analytics-cloud-ai-agents)
+
 Author-saved Agent filters apply to all questions. Consumers cannot override them. Create those filters when a fixed scope is part of the Agent's purpose. Supplemental instructions guide query generation. Access control and runtime verification remain separate. [Agent filters](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/data-sources-used-oracle-analytics-ai-agent.html) · [Supplemental instructions](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/supplemental-instructions-oracle-analytics-ai-agent.html)
 
 ## Bind the workbook selection
@@ -23,6 +25,8 @@ Author-saved Agent filters apply to all questions. Consumers cannot override the
 2. Add the matching list filter to the workbook. Create a Text parameter with **Allow Multi Select** and **Available Values → Column** set to that attribute. Bind the workbook filter selections to the parameter using **Bind to Parameter**.
 3. In workbook **Preview → Configure Presentation → Workbook Assistant → Agents**, find or attach the saved Agent. Open **Show Agent Options → Filter Mappings** and map its **List** input to the workbook parameter. Save the mapping and workbook.
 4. Reopen as a consumer. If the workflow needs exclusions, add and verify the distinct exclusion binding. A List binding carries included values.
+
+The May 2026 release example shows how workbook selections reach the Agent. Use it to understand the flow, then verify inclusion and exclusion in the acceptance tests below. [Workbook filter example](https://blogs.oracle.com/analytics/oracle-analytics-may-2026-update)
 
 [Agent filter setup](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/configure-ai-agent-use-workbook-filter-values.html) · [Workbook parameter](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/prepare-workbook-ai-agent-filter-binding.html) · [Attach and map](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/attach-ai-agent-configure-filter-mappings-workbook.html) · [Exclusion mapping](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/exclude-filter-values-from-ai-agent-responses.html)
 

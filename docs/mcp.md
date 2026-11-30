@@ -15,6 +15,9 @@ Oracle Analytics Cloud (OAC) exposes a data and catalog MCP surface and a separa
 1. In **Profile → MCP**, go to the connector section and click **Download**. Unpack the ZIP and follow the README included with that version.
 2. For Codex, merge [the TOML example](../config/codex.example.toml) into the appropriate local Codex config. For Claude Desktop, merge [the JSON example](../config/claude-desktop.example.json) into the app's local configuration. Use the actual absolute path to the downloaded script and the approved OAC HTTPS origin without a UI path. In TOML, use forward slashes or properly escaped backslashes on Windows.
 3. For the interactive flow, omit a token file and `--headless`. Complete the browser sign-in on the Oracle identity page when requested. Reopen or reload the MCP client after changing config.
+
+   For a worked example of adding the connector to Codex and completing browser sign-in, see Step 1 of Oracle's workbook automation article. [Codex connector walkthrough](https://blogs.oracle.com/analytics/automating-oracle-analytics-workbook-creation-and-organization-with-mcp)
+
 4. List MCP tools in the client and run a bounded catalog search against a known readable folder or object. Verify that the result comes from the intended tenant. Follow with metadata discovery for one approved source.
 5. For non-interactive operation, use the token and refresh flow supported by that connector release and your organization. Store credential material outside the repository. Browser login, token lifetimes, and refresh have separate limits. Reconnect through the supported flow when a session expires.
 

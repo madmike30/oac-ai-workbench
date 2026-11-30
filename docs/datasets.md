@@ -29,6 +29,8 @@ Use the physical database connection or its approved metadata interface. An OAC 
 
 ## Define measures and descriptions
 
+The Inspector walkthrough shows how to draft and edit a dataset-level description. Check that it accurately states the dataset's purpose and grain, then define the individual fields below. [Dataset Inspector walkthrough](https://blogs.oracle.com/analytics/oracle-analytics-ai-assistant-for-dataset-descriptions)
+
 | Field type | Describe and verify |
 | --- | --- |
 | Money | Transaction currency, amount type, aggregation, and conversion rules. A recorded charge may have a different accounting meaning from an invoiced amount, cost, or margin. |

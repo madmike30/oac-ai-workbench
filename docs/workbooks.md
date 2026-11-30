@@ -16,6 +16,8 @@ Keep point size and color meaningful and label their encodings. Country color ca
 
 Use a short subtitle that tells the consumer what the view answers. A **title tooltip** explains how to interpret a view. **Data point tooltips** identify the mark and show the supporting values. For the ranking scatter, include the network code, charge amount, and usage. On a map with multiple layers, configure and check each relevant layer. A text or narrative view can explain its purpose inline when it has no data-point tooltip.
 
+Use the examples of map and layered-chart tooltips to decide which values belong on hover, then check them in consumer view. [Tooltip examples](https://blogs.oracle.com/analytics/oac-jan-2025-update)
+
 [Rich text titles](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/customize-visualization-titles.html) · [Title tooltips](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/configure-visualization-title-tooltip.html) · [Custom data point tooltips](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-custom-data-point-tooltips.html) · [Review location matches](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/review-location-matches-map.html)
 
 ## Publish to the intended catalog location
@@ -23,6 +25,8 @@ Use a short subtitle that tells the consumer what the view answers. A **title to
 Read the current catalog artifact when updating an existing workbook. Preserve the layout and behavior outside the request. Where MCP exposes experimental workbook save, resolve the actual object or parent folder ID, validate workbook content for that instance, and obtain authorization for the exact create or replace action. Follow the tool schema for payload and readback. Use the editor when it offers the supported operation. A PNG or PDF export provides presentation evidence and cannot verify interactive behavior.
 
 For generated workbook JSON, use a documented authoring pipeline that checks runtime compatibility and grammar before save. Oracle's public [template-first authoring sample](sources.md#upstream-repositories) is an upstream option. Validate the saved workbook as a consumer before treating a JSON file or successful tool response as completion.
+
+Oracle's regional workbook example shows how to verify the catalog location and active filters on each saved copy. [Regional workbook example](https://blogs.oracle.com/analytics/automating-oracle-analytics-workbook-creation-and-organization-with-mcp)
 
 [Oracle MCP workbook save](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/available-oracle-analytics-cloud-mcp-tools.html) · [Oracle MCP safety rules](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/safety-rules.html)
 

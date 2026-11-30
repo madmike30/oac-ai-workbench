@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Link Oracle blog examples from the relevant workflow steps in each guide.
 - Add a curated list of Oracle Analytics blog posts.
 - Document the Developer Options prerequisite for the MCP profile tab.
 - Clarify the project's independence and support status.
