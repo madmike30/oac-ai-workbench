@@ -5,7 +5,7 @@ description: Plan, create, reuse, or validate an Oracle Analytics Cloud dataset 
 
 # Prepare an OAC dataset
 
-Use [Oracle dataset authoring](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-dataset-from-connection.html) for connection-specific guidance. The toolkit companion guide is in docs/datasets.md.
+Use [Oracle dataset authoring](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-dataset-from-connection.html) for connection-specific guidance. In the toolkit checkout, see [source selection and grain](../../../docs/datasets.md#select-the-source-and-grain) and the [Inspector example for dataset descriptions](../../../docs/datasets.md#define-measures-and-descriptions).
 
 1. Identify the business questions, row grain, dimensions, units, time zone, and missing sources. Inventory datasets and approved connections. Reuse an existing dataset after checking its actual grain and fields.
 2. Inspect source metadata. Read database dictionary comments through an approved source connection when needed. Inspect the OAC metadata separately and curate business descriptions in the relevant UI.

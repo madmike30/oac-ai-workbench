@@ -12,8 +12,8 @@ const paths = [
   'LICENSE', 'README.md', 'config/claude-desktop.example.json', 'config/codex.example.toml',
   'docs/data-agents.md', 'docs/datasets.md', 'docs/lessons-learned.md', 'docs/mcp.md',
   'docs/sources.md', 'docs/workbooks.md', 'examples/agent-instructions.md',
-  'examples/network-ranking/README.md', 'examples/network-ranking/expected.json',
-  'examples/network-ranking/usage.csv', 'scripts/check-agent-result.mjs',
+  'examples/sales-pipeline/README.md', 'examples/sales-pipeline/expected.json',
+  'examples/sales-pipeline/opportunities.csv', 'scripts/check-agent-result.mjs',
   'test/ranking.test.mjs', 'test/repository.test.mjs',
   ...skills.map((name) => '.agents/skills/' + name + '/SKILL.md'),
 ];

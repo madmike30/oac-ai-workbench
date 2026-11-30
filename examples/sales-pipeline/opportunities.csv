@@ -1,0 +1,16 @@
+opportunity_id,sales_region,sales_team,opportunity_stage,pipeline_state,currency,pipeline_amount
+OPP-001,North,Atlas,Negotiation,Open,USD,90000
+OPP-002,North,Atlas,Discovery,Open,USD,10000
+OPP-003,North,Beacon,Proposal,Open,USD,70000
+OPP-004,North,Beacon,Discovery,Open,USD,0
+OPP-005,North,Cedar,Proposal,Open,USD,20000
+OPP-006,North,Delta,Discovery,Open,USD,5000
+OPP-007,North,Cedar,Negotiation,Open,EUR,700000
+OPP-008,North,Delta,Closed Won,Closed,USD,500000
+OPP-009,South,Atlas,Negotiation,Open,USD,40000
+OPP-010,South,Beacon,Discovery,Open,USD,10000
+OPP-011,South,Finch,Proposal,Open,USD,120000
+OPP-012,South,Grove,Discovery,Open,USD,4000
+OPP-013,South,Atlas,Proposal,Open,EUR,500000
+OPP-014,South,Atlas,Closed Lost,Closed,USD,300000
+OPP-015,Central,Lake,Discovery,Open,USD,0

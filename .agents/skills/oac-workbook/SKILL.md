@@ -5,7 +5,7 @@ description: Design, update, save, and verify Oracle Analytics Cloud workbooks, 
 
 # Author an OAC workbook
 
-The toolkit companion guide in docs/workbooks.md covers design patterns and consumer checks. Use [Oracle workbook documentation](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/) for release-specific authoring.
+In the toolkit checkout, follow the [visual design and tooltip examples](../../../docs/workbooks.md#choose-visuals-by-the-question-they-answer) and the [workbook save and read-back example](../../../docs/workbooks.md#publish-to-the-intended-catalog-location). Use [Oracle workbook documentation](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/) for release-specific authoring.
 
 1. Establish the business question, dataset, units, filter scope, and catalog destination. Read the current workbook before editing and preserve its unaffected presentation and drill behavior.
 2. Tie each visual to a question. Use a scatter plot to compare two shares, a table for exact ranks, a map for recognized geography, and a flow diagram for meaningful ordered stages. Give color and size a consistent semantic role.

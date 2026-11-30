@@ -1,13 +1,13 @@
-# Supplemental instruction template
+# Sales pipeline supplemental instructions
 
-Adapt the source, named fields, and defaults to your deployment. Verify persisted text and actual behavior independently.
+Adapt the source, fields, and defaults to the governed dataset. Verify the saved instructions and actual behavior independently.
 
 ```text
 Use the approved data source and respond in the question's language.
 
-Keep the Agent's intentional saved filters and current mapped workbook selections. Add a filter only when the user explicitly requests that scope or explicitly asks to retain a previously requested restriction. Unspecified dimensions stay at All. Do not infer customer, provider, network, status, date, or usage-unit filters from examples, rankings, metric names, or earlier answers. Apply the country supplied by the workbook. Use the configured reporting currency for monetary results. Ask for clarification only when uncertainty about scope materially changes the answer.
+Keep intentionally saved Agent filters and current mapped workbook selections. Add a filter when the question requests that scope or explicitly asks to retain an earlier restriction. Leave other dimensions at All. Do not infer an account, team, stage, or date filter from an example or previous answer. If the workbook supplies a sales region, apply it. For the synthetic example, the reporting currency is USD and open pipeline includes only opportunities whose pipeline state is Open.
 
-Group networks by the network identifier. Rank leading networks by recorded charge amount in the selected currency. For MB share, divide the network's summed Usage MB by summed Usage MB for all eligible networks under the same scope, before Top N, and express the ratio as a percent. Report unavailable when total MB is zero.
+Group opportunities by sales team. Rank the teams by summed open pipeline amount in the reporting currency. Count distinct opportunity IDs for each team. Compute each team's pipeline share by dividing its open pipeline amount by open pipeline amount across all eligible teams with the same filters, before applying Top N. Express share as a percentage. Report unavailable when total open pipeline is zero.
 
-Return a ranked table with currency and percentage labels. State the relevant scope and denominator when available. Repeat numerical values in prose only if they exactly match the table and its measure labels. Recorded charges have the meaning defined by the source. If no rows match, report that outcome for the applied scope.
+Return a ranked table with currency and percentage labels. State the applied scope and denominator when available. If you repeat a number in prose, copy the value and measure label from the table. Treat open pipeline as an opportunity value, with booked revenue and weighted forecast as separate measures. If no rows match, report that outcome for the applied scope.
 ```

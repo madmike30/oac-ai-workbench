@@ -26,16 +26,16 @@ Author-saved Agent filters apply to all questions. Consumers cannot override the
 3. In workbook **Preview → Configure Presentation → Workbook Assistant → Agents**, find or attach the saved Agent. Open **Show Agent Options → Filter Mappings** and map its **List** input to the workbook parameter. Save the mapping and workbook.
 4. Reopen as a consumer. If the workflow needs exclusions, add and verify the distinct exclusion binding. A List binding carries included values.
 
-The May 2026 release example shows how workbook selections reach the Agent. Use it to understand the flow, then verify inclusion and exclusion in the acceptance tests below. [Workbook filter example](https://blogs.oracle.com/analytics/oracle-analytics-may-2026-update)
+In the May 2026 release post, see **Bind AI Agent filters to workbook parameters** to understand how selections reach the Agent. Verify inclusion and exclusion in the acceptance tests below. [Workbook filter example](https://blogs.oracle.com/analytics/oracle-analytics-may-2026-update)
 
 [Agent filter setup](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/configure-ai-agent-use-workbook-filter-values.html) · [Workbook parameter](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/prepare-workbook-ai-agent-filter-binding.html) · [Attach and map](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/attach-ai-agent-configure-filter-mappings-workbook.html) · [Exclusion mapping](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/exclude-filter-values-from-ai-agent-responses.html)
 
 ## Acceptance tests
 
 - Compute a baseline independently using the same governed data, currency, and scope. Start with a fresh view or conversation if previous messages could influence the result.
-- Select a country only in the workbook filter. Ask a natural question with no country or workbook instructions in the text. Compare rendered ranks, amounts, and percentages with the baseline.
-- Inspect the displayed result filters when available. Reconcile inherited filters through independent totals or a second scope with a different expected answer. Verify that customer, provider, status, and date filters stay at All when unspecified.
+- Select a sales region only in the workbook filter. Ask a natural question that omits the selected region and lets the Agent inherit it. Compare rendered ranks, amounts, and percentages with the baseline.
+- Inspect the displayed result filters when available. Reconcile inherited filters through independent totals or a second scope with a different expected answer. Verify that account, team, stage, and date filters stay at All when unspecified.
 - Compare the generated explanation separately. A prose claim that changes or mislabels a value is a failure of that surface even if the table matches. Prompt changes alone do not prove the explanation will stay correct.
 - Restore test selections. Record question, applied scope, query baseline, and unresolved discrepancies. Keep live receipts out of public artifacts.
 
-The [synthetic walkthrough](../examples/network-ranking/README.md) has baseline cases for All, two countries, and a zero usage denominator.
+The [synthetic walkthrough](../examples/sales-pipeline/README.md) has cases for All, two sales regions, and a zero pipeline denominator.

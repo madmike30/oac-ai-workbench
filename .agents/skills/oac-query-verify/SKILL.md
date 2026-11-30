@@ -11,4 +11,4 @@ description: Query governed Oracle Analytics Cloud datasets or subject areas and
 4. Compare the independent baseline with the rendered result. Check visible and inherited filters, row order, zero denominators, and any generated text. If values differ, inspect scope before retrying.
 5. Report the verified values and discrepancies. State when the baseline or live query could not run.
 
-For a practical fixture when the toolkit checkout is available, use examples/network-ranking/README.md. A good regression case includes a different currency and nonzero usage outside the displayed ranks.
+In the toolkit checkout, run the [offline sales pipeline demo](../../../examples/sales-pipeline/README.md#run-the-offline-demo) to verify filtered rankings and full denominators without OAC. The fixture has a second currency, closed deals, and teams outside the displayed ranks.

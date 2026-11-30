@@ -1,0 +1,91 @@
+{
+  "north": {
+    "question": "Which two sales teams have the largest open pipeline, how many open opportunities does each have, and what share of the total open pipeline does each represent?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "pipeline_state": "Open",
+      "sales_region": "North"
+    },
+    "totalPipeline": 195000,
+    "rows": [
+      {
+        "salesTeam": "Atlas",
+        "pipelineAmount": 100000,
+        "opportunityCount": 2,
+        "pipelineSharePct": 51.28
+      },
+      {
+        "salesTeam": "Beacon",
+        "pipelineAmount": 70000,
+        "opportunityCount": 2,
+        "pipelineSharePct": 35.9
+      }
+    ]
+  },
+  "south": {
+    "question": "Which two sales teams have the largest open pipeline, how many open opportunities does each have, and what share of the total open pipeline does each represent?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "pipeline_state": "Open",
+      "sales_region": "South"
+    },
+    "totalPipeline": 174000,
+    "rows": [
+      {
+        "salesTeam": "Finch",
+        "pipelineAmount": 120000,
+        "opportunityCount": 1,
+        "pipelineSharePct": 68.97
+      },
+      {
+        "salesTeam": "Atlas",
+        "pipelineAmount": 40000,
+        "opportunityCount": 1,
+        "pipelineSharePct": 22.99
+      }
+    ]
+  },
+  "all": {
+    "question": "Which two sales teams have the largest open pipeline, how many open opportunities does each have, and what share of the total open pipeline does each represent?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "pipeline_state": "Open"
+    },
+    "totalPipeline": 369000,
+    "rows": [
+      {
+        "salesTeam": "Atlas",
+        "pipelineAmount": 140000,
+        "opportunityCount": 3,
+        "pipelineSharePct": 37.94
+      },
+      {
+        "salesTeam": "Finch",
+        "pipelineAmount": 120000,
+        "opportunityCount": 1,
+        "pipelineSharePct": 32.52
+      }
+    ]
+  },
+  "zero": {
+    "question": "Which two sales teams have the largest open pipeline, how many open opportunities does each have, and what share of the total open pipeline does each represent?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "pipeline_state": "Open",
+      "sales_region": "Central"
+    },
+    "totalPipeline": 0,
+    "rows": [
+      {
+        "salesTeam": "Lake",
+        "pipelineAmount": 0,
+        "opportunityCount": 1,
+        "pipelineSharePct": null
+      }
+    ]
+  }
+}
