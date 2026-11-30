@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document catalog readback after upload timeouts and separate checks for Agent filter context and compound questions.
 - Replace the network example with a synthetic sales opportunity pipeline and a one-command offline demo.
 - Link each skill to the relevant guide section and worked example.
 - Link Oracle blog examples from the relevant workflow steps in each guide.
