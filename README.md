@@ -10,7 +10,7 @@ The examples use fabricated data and a reserved example domain.
 ## Start here
 
 1. Clone or download this repository. Open it as a Codex workspace to discover the skills in `.agents/skills/`. For another Agent Skills host, import the individual skill folders through its documented installation mechanism. Keep their directory names. Keep a checkout available if you want the companion examples and guides.
-2. For live work, download the connector from the OAC profile inside your authorized instance. Follow the [MCP setup guide](docs/mcp.md) and merge the example matching your client into its local config. You can start with catalog discovery and metadata only.
+2. For live work, [enable Developer Options in your OAC profile](docs/mcp.md#enable-developer-options) to reveal the MCP tab. Follow the [MCP setup guide](docs/mcp.md) and merge the example matching your client into its local config. You can start with catalog discovery and metadata only.
 3. For an offline walkthrough, run `node --test` with Node.js 22 or newer. The tests cover the synthetic query baseline, expected Agent filters, and repository hygiene. They require neither a tenant nor credentials.
 4. To try the complete workflow in a sandbox, import the [synthetic usage CSV](examples/network-ranking/usage.csv), follow the [ranking walkthrough](examples/network-ranking/README.md), and compare an actual Agent response with the expected results.
 

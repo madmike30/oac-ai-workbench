@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document the Developer Options prerequisite for the MCP profile tab.
 - Clarify the project's independence and support status.
 
 ## 0.1.0

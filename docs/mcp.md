@@ -2,9 +2,17 @@
 
 Oracle Analytics Cloud (OAC) exposes a data and catalog MCP surface and a separate surface for saved OAC Agents. An external AI client can use either surface when the deployment and identity permit it. A workbook's native Assistant is configured inside OAC. It does not need this external client configuration.
 
+## Enable Developer Options
+
+1. On the Oracle Analytics Cloud home page, open the user menu at the top right and choose **Profile**.
+2. In **My Profile → Advanced**, turn on **Enable Developer Options** and click **Save**.
+3. Reopen **Profile** and look for **MCP** in the sidebar. Some releases label it **MCP Connect**. If the setting or tab is unavailable after saving, ask your OAC administrator to check your role and MCP availability for the instance.
+
+[Oracle Developer Options](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/enable-oracle-analytics-developer-options.html) · [Oracle MCP connector setup](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/connect-using-oac-mcp-connect.html)
+
 ## Local connector
 
-1. In an authorized OAC instance, open **Profile → MCP**. Download the connector and read the README included with that version.
+1. In **Profile → MCP**, go to the connector section and click **Download**. Unpack the ZIP and follow the README included with that version.
 2. For Codex, merge [the TOML example](../config/codex.example.toml) into the appropriate local Codex config. For Claude Desktop, merge [the JSON example](../config/claude-desktop.example.json) into the app's local configuration. Use the actual absolute path to the downloaded script and the approved OAC HTTPS origin without a UI path. In TOML, use forward slashes or properly escaped backslashes on Windows.
 3. For the interactive flow, omit a token file and `--headless`. Complete the browser sign-in on the Oracle identity page when requested. Reopen or reload the MCP client after changing config.
 4. List MCP tools in the client and run a bounded catalog search against a known readable folder or object. Verify that the result comes from the intended tenant. Follow with metadata discovery for one approved source.
