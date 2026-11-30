@@ -1,0 +1,16 @@
+---
+name: oac-workbook
+description: Design, update, save, and verify Oracle Analytics Cloud workbooks, including measures, visualizations, drill paths, filter scopes, color, and tooltips. Use for workbook authoring and consumer testing.
+---
+
+# Author an OAC workbook
+
+The toolkit companion guide in docs/workbooks.md covers design patterns and consumer checks. Use [Oracle workbook documentation](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/) for release-specific authoring.
+
+1. Establish the business question, dataset, units, filter scope, and catalog destination. Read the current workbook before editing and preserve its unaffected presentation and drill behavior.
+2. Tie each visual to a question. Use a scatter plot to compare two shares, a table for exact ranks, a map for recognized geography, and a flow diagram for meaningful ordered stages. Give color and size a consistent semantic role.
+3. Write short visible captions and use title or mark tooltips as the visual supports them. Verify wrapping and field labels in consumer view.
+4. Use a documented save operation with a validated, target-compatible payload, or use the native editor. For template-first JSON, see the [upstream authoring skill](https://github.com/oracle-samples/oracle-aidp-samples/blob/main/ai/skills/analytics/workbook-authoring/SKILL.md).
+5. Reopen as a consumer and test filter changes, drills, mark values, and units. Check changes to shares and Top N against a scoped baseline.
+
+Report the saved target and verified consumer actions. Distinguish local generation, export, and live save.

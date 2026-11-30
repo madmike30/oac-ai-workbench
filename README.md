@@ -1,0 +1,34 @@
+# OAC AI Workbench
+
+Reusable Agent Skills, Model Context Protocol (MCP) setup examples, and verification recipes for Oracle Analytics Cloud (OAC). Use the same workflow to connect an external AI client, model a dataset, build a workbook, and evaluate an embedded OAC Data Agent.
+
+This is an independent community project. The examples use fabricated data and a reserved example domain.
+
+## Start here
+
+1. Clone or download this repository. Open it as a Codex workspace to discover the skills in `.agents/skills/`. For another Agent Skills host, import the individual skill folders through its documented installation mechanism. Keep their directory names. Keep a checkout available if you want the companion examples and guides.
+2. For live work, download the connector from the OAC profile inside your authorized instance. Follow the [MCP setup guide](docs/mcp.md) and merge the example matching your client into its local config. You can start with catalog discovery and metadata only.
+3. For an offline walkthrough, run `node --test` with Node.js 22 or newer. The tests cover the synthetic query baseline, expected Agent filters, and repository hygiene. They require neither a tenant nor credentials.
+4. To try the complete workflow in a sandbox, import the [synthetic usage CSV](examples/network-ranking/usage.csv), follow the [ranking walkthrough](examples/network-ranking/README.md), and compare an actual Agent response with the expected results.
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| [oac-connect](.agents/skills/oac-connect/SKILL.md) | Set up and diagnose the connector, identify the endpoint, and inventory available tools. |
+| [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Select a source, create or reuse a governed dataset, and confirm business names, grain, aggregation, and descriptions. |
+| [oac-query-verify](.agents/skills/oac-query-verify/SKILL.md) | Query governed data and independently verify rankings, denominators, and scoped results. |
+| [oac-workbook](.agents/skills/oac-workbook/SKILL.md) | Design, update, save, and verify visualizations, filters, and drill behavior. |
+| [oac-data-agent](.agents/skills/oac-data-agent/SKILL.md) | Index fields, write instructions, bind workbook filters, and evaluate generated answers. |
+
+### Example request for an AI client
+
+> Use the OAC workbook and query verification skills. Build or update a network charge and usage ranking in the approved sandbox folder. Show charge share and usage share under the same filters. Verify the results against an independent query.
+
+You can use the guides directly without an AI client. Start with [datasets](docs/datasets.md), [workbooks](docs/workbooks.md), or [Data Agents](docs/data-agents.md). The [lessons learned](docs/lessons-learned.md) document recurring failure modes and the checks that catch them. [Sources and upstream projects](docs/sources.md) covers product documentation, Agent Skills, and upstream workbook authoring.
+
+## Scope and support
+
+The connector and Oracle Analytics service come from Oracle. Tools and supported write operations depend on the endpoint, release, permissions, and bridge version. The repository does not bundle proprietary connectors, runtime schemas, tenant exports, or private logs. The offline tests validate the public artifacts. Live acceptance requires an authorized OAC sandbox and the [workbook and Agent checks](docs/data-agents.md#acceptance-tests).
+
+[MIT license](LICENSE).

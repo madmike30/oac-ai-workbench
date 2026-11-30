@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- Add five Agent Skills for MCP connectivity, dataset setup, query validation, workbook authoring, and embedded Data Agents.
+- Add credential-free Codex and Claude Desktop connector examples and guides for runtime discovery and filter bindings.
+- Add a reusable Agent instruction template, an importable synthetic ranking dataset, result fixtures, and offline regression checks.
+- Document operational lessons for indexing after renames, filter verification, denominator scope, and rendered result reconciliation.

@@ -1,0 +1,5 @@
+# Merge into a local Codex config after replacing the two example values.
+[mcp_servers.oac]
+enabled = true
+command = "node"
+args = ["/absolute/path/to/oac-mcp-connect.js", "https://analytics.example.com", "--sync"]

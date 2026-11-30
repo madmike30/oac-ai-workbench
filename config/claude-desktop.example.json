@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "oac": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/oac-mcp-connect.js",
+        "https://analytics.example.com",
+        "--sync"
+      ]
+    }
+  }
+}

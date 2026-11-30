@@ -1,0 +1,87 @@
+{
+  "canada": {
+    "question": "Which two networks had the highest recorded charges, how many MB did each use, and what share of total MB was that?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "usage_country": "Canada"
+    },
+    "totalMb": 270,
+    "rows": [
+      {
+        "network": "NET-A",
+        "charges": 100,
+        "mb": 80,
+        "mbSharePct": 29.63
+      },
+      {
+        "network": "NET-B",
+        "charges": 70,
+        "mb": 50,
+        "mbSharePct": 18.52
+      }
+    ]
+  },
+  "japan": {
+    "question": "Which two networks had the highest recorded charges, how many MB did each use, and what share of total MB was that?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "usage_country": "Japan"
+    },
+    "totalMb": 160,
+    "rows": [
+      {
+        "network": "NET-F",
+        "charges": 120,
+        "mb": 60,
+        "mbSharePct": 37.5
+      },
+      {
+        "network": "NET-A",
+        "charges": 40,
+        "mb": 20,
+        "mbSharePct": 12.5
+      }
+    ]
+  },
+  "all": {
+    "question": "Which two networks had the highest recorded charges, how many MB did each use, and what share of total MB was that?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD"
+    },
+    "totalMb": 430,
+    "rows": [
+      {
+        "network": "NET-A",
+        "charges": 140,
+        "mb": 100,
+        "mbSharePct": 23.26
+      },
+      {
+        "network": "NET-F",
+        "charges": 120,
+        "mb": 60,
+        "mbSharePct": 13.95
+      }
+    ]
+  },
+  "zero": {
+    "question": "Which two networks had the highest recorded charges, how many MB did each use, and what share of total MB was that?",
+    "topN": 2,
+    "filters": {
+      "currency": "USD",
+      "usage_country": "Germany"
+    },
+    "totalMb": 0,
+    "rows": [
+      {
+        "network": "NET-Z",
+        "charges": 8,
+        "mb": 0,
+        "mbSharePct": null
+      }
+    ]
+  }
+}

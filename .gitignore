@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.codex/config.toml
+.mcp.json
+local/
+*.local.*
+*.log
+*.pem
+*.key
+*.pfx
+*token*.json
+*credential*.json
+*.dva
+*.bar
+*.zip
+node_modules/
