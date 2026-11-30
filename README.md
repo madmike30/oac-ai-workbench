@@ -28,7 +28,7 @@ The examples use fabricated data and a reserved example domain.
 
 > Use the OAC workbook and query verification skills. Build or update a network charge and usage ranking in the approved sandbox folder. Show charge share and usage share under the same filters. Verify the results against an independent query.
 
-You can use the guides directly without an AI client. Start with [datasets](docs/datasets.md), [workbooks](docs/workbooks.md), or [Data Agents](docs/data-agents.md). The [lessons learned](docs/lessons-learned.md) document recurring failure modes and the checks that catch them. [Sources and upstream projects](docs/sources.md) covers product documentation, Agent Skills, and upstream workbook authoring.
+You can use the guides directly without an AI client. Start with [datasets](docs/datasets.md), [workbooks](docs/workbooks.md), or [Data Agents](docs/data-agents.md). The [lessons learned](docs/lessons-learned.md) document recurring failure modes and the checks that catch them. [Sources and upstream projects](docs/sources.md) covers product documentation, [Oracle Analytics blog posts](docs/sources.md#oracle-analytics-blog), Agent Skills, and upstream workbook authoring.
 
 ## Scope and support
 
