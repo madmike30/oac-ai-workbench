@@ -2,7 +2,7 @@
 
 > **Independent community project.** OAC AI Workbench has no affiliation with Oracle Corporation. Oracle Corporation provides no endorsement or support for this project.
 
-Reusable Agent Skills, Model Context Protocol (MCP) setup examples, and verification recipes for Oracle Analytics Cloud (OAC).
+Reusable Agent Skills, Model Context Protocol (MCP) setup examples, and verification recipes for Oracle Analytics Cloud (OAC).|
 Use the same workflow to connect an external AI client, model a dataset, build a workbook, and evaluate an embedded OAC Data Agent.
 
 The examples use fabricated data and a reserved example domain.
