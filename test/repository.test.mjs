@@ -6,11 +6,13 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const skills = ['oac-connect', 'oac-data-agent', 'oac-dataset', 'oac-query-verify', 'oac-workbook'];
+const skills = ['oac-browser-authoring', 'oac-catalog', 'oac-connect', 'oac-data-agent', 'oac-dataset',
+  'oac-query-verify', 'oac-workbook'];
 const paths = [
   '.gitattributes', '.github/workflows/verify.yml', '.gitignore', 'AGENTS.md', 'CHANGELOG.md',
   'LICENSE', 'README.md', 'config/claude-desktop.example.json', 'config/codex.example.toml',
-  'docs/data-agents.md', 'docs/datasets.md', 'docs/lessons-learned.md', 'docs/mcp.md',
+  'docs/browser-authoring.md', 'docs/catalog.md', 'docs/data-agents.md', 'docs/datasets.md',
+  'docs/lessons-learned.md', 'docs/mcp.md',
   'docs/sources.md', 'docs/workbooks.md', 'examples/agent-instructions.md',
   'examples/sales-pipeline/README.md', 'examples/sales-pipeline/expected.json',
   'examples/sales-pipeline/opportunities.csv', 'scripts/check-agent-result.mjs',
@@ -48,7 +50,7 @@ test('publication files contain no tenant URLs, credentials, emails, or local wo
   }
 });
 
-test('all five skills have consistent names and usable descriptions', () => {
+test('all published skills have consistent names and usable descriptions', () => {
   assert.deepEqual(readdirSync(join(root, '.agents/skills')).sort(), skills);
   for (const name of skills) {
     const markdown = read('.agents/skills/' + name + '/SKILL.md');

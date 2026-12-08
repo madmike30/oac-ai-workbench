@@ -28,6 +28,7 @@ Oracle Analytics Cloud (OAC) exposes a data and catalog MCP surface and a separa
 | Goal | Endpoint family | Start with |
 | --- | --- | --- |
 | Discover catalog assets, inspect models, or query data | `/api/mcp` | Search, describe, and a bounded aggregate query |
+| Organize catalog items or review a change | `/api/mcp` | [Resolve the items and verify the catalog operation](catalog.md#plan-and-verify-a-catalog-change) |
 | Discover or invoke a saved Data or Research Agent externally | `/api/mcp/agents` | [Configure the scoped endpoint and invoke a saved Agent from Codex](data-agents.md#run-a-saved-agent-from-codex) |
 | Ask a workbook's embedded Assistant | OAC workbook consumer UI | A question under a mapped workbook filter |
 
@@ -40,6 +41,8 @@ Examples of documented raw data/catalog names are `oracle_analytics-search_catal
 Use catalog search to resolve exact IDs and paths. Prefer the standard analytical query tool when supported. Treat catalog writes as scoped actions. For dataset creation, Agent configuration, and other operations, choose a documented live tool when exposed and the supported OAC UI otherwise. Keep raw tool results with regulated or sensitive values out of public artifacts.
 
 [Available tools](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/available-oracle-analytics-cloud-mcp-tools.html) · [Visible metadata](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/visible-mcp-tool-metadata.html) · [Oracle safety rules](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acsdv/safety-rules.html)
+
+Use the [browser authoring guide](browser-authoring.md) for native authoring or consumer checks that need the UI. For example, a catalog search result for a data flow does not establish that a tool can create or edit that flow. Check the deployed write schema for the exact operation before switching surfaces.
 
 ## Troubleshooting
 

@@ -18,10 +18,12 @@ The examples use fabricated data and a reserved example domain.
 
 | Skill | Use it to |
 | --- | --- |
+| [oac-browser-authoring](.agents/skills/oac-browser-authoring/SKILL.md) | Capture business requirements and use the native editors or consumer view when a step needs the browser. |
+| [oac-catalog](.agents/skills/oac-catalog/SKILL.md) | Inventory folders, copy or move catalog items, and verify authorized catalog changes. |
 | [oac-connect](.agents/skills/oac-connect/SKILL.md) | Set up and diagnose the connector, identify the endpoint, and inventory available tools. |
 | [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Select a source, create a dataset through MCP where available, and verify the saved definition, grain, and totals. |
 | [oac-query-verify](.agents/skills/oac-query-verify/SKILL.md) | Query governed data and independently verify rankings, denominators, and scoped results. |
-| [oac-workbook](.agents/skills/oac-workbook/SKILL.md) | Design, update, save, and verify visualizations, filters, and drill behavior. |
+| [oac-workbook](.agents/skills/oac-workbook/SKILL.md) | Copy workbooks through MCP, reuse shared calculations, and verify visualizations, filters, and drill behavior. |
 | [oac-data-agent](.agents/skills/oac-data-agent/SKILL.md) | Index fields, write instructions, bind workbook filters, invoke a saved Agent from Codex, and verify its answers. |
 
 ### Example request for an AI client

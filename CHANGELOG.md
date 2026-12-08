@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document MCP workbook copying and verification, and shared calculations across workbooks, with synthetic examples.
+- Add catalog management and browser authoring skills and guides.
 - Document MCP dataset creation and verification, and invocation of saved OAC Data Agents from Codex with synthetic examples.
 - Document catalog readback after upload timeouts and separate checks for Agent filter context and compound questions.
 - Replace the network example with a synthetic sales opportunity pipeline and a one-command offline demo.
