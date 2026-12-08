@@ -7,7 +7,7 @@ A native OAC Data Agent uses a selected dataset or subject area. A workbook Assi
 1. Open **Dataset Inspect → Search** and enable Assistants. In Scope, choose field names for discovery and values for dimensions that consumers need to find or filter, within the approved exposure scope. Review Sensitive Data settings.
 2. In **AI Descriptions**, record business meanings, valid categories, units, and aggregation rules. Use synonyms for alternate vocabulary.
 3. Save, run the index, and check its completion. Reopen the Agent and verify the expected columns under **Use In Agent** on its source tab.
-4. After renaming a field, check its source metadata, index scope, and Agent inclusion separately. Ask for the renamed field in isolation before diagnosing a more complex question.
+4. After saving a rename, check source metadata, index scope, AI Descriptions, and Agent inclusion under the new field name. Previously authored AI descriptions can be missing after a rename. Restore only missing entries, rebuild the index, and confirm completion and readback. Ask for the renamed field in isolation before testing a compound question.
 
 [Index a dataset](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/index-dataset.html) · [AI Descriptions](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/add-ai-descriptions-dataset.html) · [Agent source configuration](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/data-sources-used-oracle-analytics-ai-agent.html)
 
@@ -35,6 +35,7 @@ In the May 2026 release post, see **Bind AI Agent filters to workbook parameters
 - Compute a baseline independently using the same governed data, currency, and scope. Start with a fresh view or conversation if previous messages could influence the result.
 - Select a sales region only in the workbook filter. Ask a natural question that omits the selected region and lets the Agent inherit it. Compare rendered ranks, amounts, and percentages with the baseline.
 - Inspect the displayed result filters when available. Reconcile inherited filters through independent totals or a second scope with a different expected answer. Verify that account, team, stage, and date filters stay at All when unspecified.
+- Record response readiness separately from correctness. An answer that returns the expected ranks but omits shares for some rows has only passed the ranking check.
 - Compare the generated explanation separately. A prose claim that changes or mislabels a value is a failure of that surface even if the table matches. Prompt changes alone do not prove the explanation will stay correct.
 - Restore test selections. Record question, applied scope, query baseline, and unresolved discrepancies. Keep live receipts out of public artifacts.
 

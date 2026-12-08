@@ -40,6 +40,20 @@ Use these fabricated rows in two tables on an approved sandbox connection if you
 
 Expected result is **3 rows, 3 distinct opportunity IDs, $110,000 total, and 1 unmatched account**. The unmatched opportunity contributes $10,000. This catches both a join that drops that row and a join that duplicates an opportunity.
 
+## Edit fields in Metadata
+
+Resolve the existing dataset by exact catalog path and type. Check the live tool schema for the requested field edit. If the connector can describe the dataset but cannot change its fields, use the dataset editor for the mutation and keep MCP for baseline and readback. If the deployed `oracle_analytics-describe_data` schema offers `includeSemanticDescriptions`, set it to `false` for an authored schema diff. Keep semantic descriptions enabled when verifying the Agent index.
+
+1. **Plan against the saved fields.** Record expected hides, renames, descriptions, and the fields referenced by workbook visuals, filters, calculations, or Agent mappings. For empty-column cleanup, confirm null coverage at the appropriate source scope. Use Hide for reversible cleanup. Keep dependent fields available and account for any intentional binding changes.
+2. **Prepare one editor.** Open the exact dataset and table, select **Results** in the Preparation Script, switch to **Metadata**, and turn off **Use sample data**. Give the grid enough width for **Hidden**. Widen the viewport or collapse the Column Action Panel if it covers the checkbox. If OAC reports that another tab saved a new version, reload the saved state and reconcile the remaining changes before continuing.
+3. **Hide exact ranges.** Select the first target row and Shift-select the last row in a contiguous range. Check the highlighted names against the plan before acting. Click the **Hidden** checkbox on the first selected row. For a group, the row-specific **Options → Hide** command affects a single column. If using browser automation, confirm the checkbox itself receives the click. Check the affected rows or the **Hide Column** steps in the Preparation Script. A browser timeout can occur after the edit takes effect. Inspect the state before retrying and apply only the remaining changes.
+4. **Apply targeted renames and descriptions.** Activate the exact name cell and confirm the active editor contains the expected source label. Enter and confirm the prepared name, then check the rename in the Preparation Script. After saving, resolve the same dataset and diff its described fields against the plan. Check the hidden names, each old-to-new mapping, and retained dependencies.
+5. **Verify consumers.** Reopen the [saved workbook](workbooks.md#consumer-acceptance) and exercise its affected filters or measures. If a Data Agent uses the dataset, verify [indexing and field inclusion](data-agents.md#index-and-activate-fields) after a rename and run a representative [scoped question](data-agents.md#acceptance-tests).
+
+Verify **Treat As** and aggregation independently of column position. The Metadata editor tested here had no saved column ordering control. Oracle documents **Reorder Columns** for a data flow output. Use that workflow only when a data flow output is in scope. [Oracle data flow steps](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/what-steps-can-i-use-organize-integrate-my-data.html)
+
+[Oracle Metadata editing](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/configure-columns-properties-dataset.html) · [Oracle Hide Column behavior](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/hide-column-dataset.html) · [Oracle Preparation Script](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/edit-data-preparation-script.html)
+
 ## Recover database column comments
 
 This read-only Oracle Database query requires access to the source connection. Bind the actual identifier spellings recorded in the dictionary. For ordinary unquoted identifiers this means uppercase values.
