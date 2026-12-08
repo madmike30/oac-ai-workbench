@@ -13,7 +13,7 @@ A native OAC Data Agent uses a selected dataset or subject area. A workbook Assi
 
 ## Define question behavior
 
-Use [the instruction template](../examples/agent-instructions.md). State the intended default scope, filters received from the workbook, and filters the consumer explicitly requests. Keep unrelated customers, statuses, or date ranges at All. A welcome message example does not establish a default filter.
+Use [the instruction template](../examples/agent-instructions.md). State the intended default scope, filters received from the workbook, and filters the consumer explicitly requests. Preserve governed restrictions and intended defaults. Apply mapped workbook selections and requested filters without adding unrelated restrictions. A welcome message example does not establish a default filter.
 
 Use Oracle's Agent walkthrough to see how synonyms and supplemental business rules work together. Check the example against the governed fields and definitions in your own dataset before adapting it. [Data Agent walkthrough](https://blogs.oracle.com/analytics/create-and-configure-oracle-analytics-cloud-ai-agents)
 
@@ -33,10 +33,9 @@ In the May 2026 release post, see **Bind AI Agent filters to workbook parameters
 ## Acceptance tests
 
 - Compute a baseline independently using the same governed data, currency, and scope. Start with a fresh view or conversation if previous messages could influence the result.
-- Select a sales region only in the workbook filter. Ask a natural question that omits the selected region and lets the Agent inherit it. Compare rendered ranks, amounts, and percentages with the baseline.
-- Inspect the displayed result filters when available. Reconcile inherited filters through independent totals or a second scope with a different expected answer. Verify that account, team, stage, and date filters stay at All when unspecified.
-- Record response readiness separately from correctness. An answer that returns the expected ranks but omits shares for some rows has only passed the ranking check.
-- Compare the generated explanation separately. A prose claim that changes or mislabels a value is a failure of that surface even if the table matches. Prompt changes alone do not prove the explanation will stay correct.
+- If the Agent inherits a workbook filter, select a mapped value only in the workbook and ask a question that omits that value. Use an attribute and measure that the Agent actually exposes. In the synthetic example, the mapped filter is Sales Region.
+- Inspect effective filters when available. Check that governed restrictions and saved defaults still apply and that the Agent adds only filters called for by the intended scope. Compare results with an independent baseline. A second selection with a different expected result can help isolate a mapping problem.
+- Record response readiness, correctness, and completeness separately. Verify order, amounts, counts, or shares when the question asks for them. If the Agent includes explanatory prose, verify its claims against the returned data.
 - Restore test selections. Record question, applied scope, query baseline, and unresolved discrepancies. Keep live receipts out of public artifacts.
 
 The [synthetic walkthrough](../examples/sales-pipeline/README.md) has cases for All, two sales regions, and a zero pipeline denominator.

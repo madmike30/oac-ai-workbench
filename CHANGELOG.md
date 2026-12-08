@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Scope filter, ranking, and consumer checks to the intended workflow, and separate optional Metadata troubleshooting from the dataset editing procedure.
+
 - Document in-place dataset cleanup and alphabetical field ordering, with a synthetic Sales Pipeline rehearsal and verification for existing workbooks and Data Agents.
 
 - Document bulk Metadata edits and saved field readback, and streamline skill routing to the guide section needed for the task.
