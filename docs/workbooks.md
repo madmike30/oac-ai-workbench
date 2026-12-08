@@ -71,15 +71,15 @@ Under matched filters, both workbooks should show **$195,000 in North**, **$174,
 
 For an [in-place dataset edit](datasets.md#clean-up-and-order-an-existing-dataset), compare the saved workbook identity and dataset binding before and after. Open the same workbook and refresh its results. Check the Data pane in Edit for the expected fields and order. Then exercise the saved report in View. If a pane still shows the prior schema, reopen the workbook and check again. Preserve the existing binding throughout the test. [Oracle workbook dataset management](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/manage-datasets-within-workbook.html) · [Oracle workbook refresh behavior](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/refreshing-workbooks-data.html)
 
-Check each affected canvas and apply the relevant filters. Compare a known total, a representative drill, and any geographic visualizations against the baseline. A completed query can still display an error. Open error details and compare the same scope before and after. If an unfiltered query reaches a configured row limit, verify a bounded slice with equivalent filters and report the unfiltered result separately. Restore the original filter state when done. [Oracle database query limits](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acmdg/limit-number-rows-database-query.html)
+Check each affected canvas and apply the relevant filters. Compare affected measures with the baseline. If the change touches a drill path or a geographic visualization, verify that behavior as well. A completed query can still display an error. Open error details and compare the same scope before and after. If an unfiltered query reaches a configured row limit, verify a bounded slice with equivalent filters and report the unfiltered result separately. Restore the original filter state when done. [Oracle database query limits](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acmdg/limit-number-rows-database-query.html)
 
 ## Consumer acceptance
 
 - Reopen the verified saved path and confirm canvas names, layout, units, captions, and available data.
 - Exercise each relevant workbook, canvas, or visualization filter. Confirm pinned filters and intended interactions across canvases. Restore the test selection when done.
-- Drill one representative path from the starting grain to its most detailed allowed level. Spot-check totals on both sides.
-- Hover a mark and title, verify the tooltip units and fields, and check a map feature and its count or measure.
-- Compare an All state and a filtered case against a separate query. For shares, check the denominator before applying a visual Top N. Use the [ranking fixture](../examples/sales-pipeline/README.md) to expose that mistake.
+- If the workbook supports drilling, test a representative path and compare totals at both grains.
+- If the report uses tooltips, verify their fields and units. If it uses a map, check a matched location and its measure.
+- Compare the intended default scope and a representative filtered case with an independent query when a filter is available. Test All if the workbook supports it. If the report displays shares, verify the denominator defined for that measure. The [ranking fixture](../examples/sales-pipeline/README.md) illustrates share of the full eligible total alongside Top N.
 - For a linked Assistant, exercise [filter mapping acceptance](data-agents.md#acceptance-tests) separately from visualization behavior.
 
 [Filter scopes](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/filter-scopes.html) · [Top/Bottom N filters](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-top-bottom-n-filter.html) · [Workbook developer performance tools](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/developer-options.html)
