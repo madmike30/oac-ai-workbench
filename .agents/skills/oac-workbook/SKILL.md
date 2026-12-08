@@ -11,4 +11,4 @@ Choose the current workflow section.
 - [Publish to the catalog](../../../docs/workbooks.md#publish-to-the-intended-catalog-location) through a supported save or the native editor. Reuse the upstream template-first workflow for compatible JSON when needed.
 - [Copy and verify through MCP](../../../docs/workbooks.md#copy-and-verify-a-workbook-through-mcp) or [share a calculation](../../../docs/workbooks.md#reuse-a-calculation-across-workbooks).
 
-Reopen the saved target and run the relevant [consumer acceptance checks](../../../docs/workbooks.md#consumer-acceptance). Distinguish local generation, export, and live save.
+After an in-place dataset update, use [Verify an existing dataset binding](../../../docs/workbooks.md#verify-an-existing-dataset-binding). Reopen the saved target and run the relevant [consumer acceptance checks](../../../docs/workbooks.md#consumer-acceptance). Distinguish local generation, export, and live save.
