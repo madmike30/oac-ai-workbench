@@ -9,7 +9,7 @@ The examples use fabricated data and a reserved example domain.
 
 ## Start here
 
-1. Clone or download this repository. Open it as a Codex workspace to discover the skills in `.agents/skills/`. For another Agent Skills host, import the individual skill folders through its documented installation mechanism. Keep their directory names. Keep a checkout available if you want the companion examples and guides.
+1. Clone or download this repository. Open it as a Codex workspace to discover the skills in `.agents/skills/`. For another Agent Skills host, import the individual skill folders through its documented installation mechanism. Keep their directory names. Keep a checkout available so the skills can open their companion guides and examples.
 2. For live work, [enable Developer Options in your OAC profile](docs/mcp.md#enable-developer-options) to reveal the MCP tab. Follow the [MCP setup guide](docs/mcp.md) and merge the example matching your client into its local config. You can start with catalog discovery and metadata only.
 3. For an offline example, run `node scripts/check-agent-result.mjs --demo` with Node.js 22 or newer. It ranks sales teams from a synthetic opportunity file without OAC or credentials. Run `node --test` for the regression checks.
 4. To try the complete workflow in a sandbox, import the [synthetic opportunities CSV](examples/sales-pipeline/opportunities.csv), follow the [sales pipeline walkthrough](examples/sales-pipeline/README.md), and compare an actual Agent response with the expected results.
@@ -21,7 +21,7 @@ The examples use fabricated data and a reserved example domain.
 | [oac-browser-authoring](.agents/skills/oac-browser-authoring/SKILL.md) | Capture business requirements and use the native editors or consumer view when a step needs the browser. |
 | [oac-catalog](.agents/skills/oac-catalog/SKILL.md) | Inventory folders, copy or move catalog items, and verify authorized catalog changes. |
 | [oac-connect](.agents/skills/oac-connect/SKILL.md) | Set up and diagnose the connector, identify the endpoint, and inventory available tools. |
-| [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Select a source, create a dataset through MCP where available, and verify the saved definition, grain, and totals. |
+| [oac-dataset](.agents/skills/oac-dataset/SKILL.md) | Create and verify a dataset through MCP where available, or edit existing fields in Metadata. |
 | [oac-query-verify](.agents/skills/oac-query-verify/SKILL.md) | Query governed data and independently verify rankings, denominators, and scoped results. |
 | [oac-workbook](.agents/skills/oac-workbook/SKILL.md) | Copy workbooks through MCP, reuse shared calculations, and verify visualizations, filters, and drill behavior. |
 | [oac-data-agent](.agents/skills/oac-data-agent/SKILL.md) | Index fields, write instructions, bind workbook filters, invoke a saved Agent from Codex, and verify its answers. |

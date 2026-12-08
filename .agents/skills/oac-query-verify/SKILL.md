@@ -1,16 +1,12 @@
 ---
 name: oac-query-verify
-description: Query governed Oracle Analytics Cloud datasets or subject areas and verify workbook and Agent results against an independent scoped baseline. Use for aggregate checks, ranking, shares, and filter regressions.
+description: Query governed OAC data and independently verify workbook and Agent aggregates, rankings, shares, and filter scope.
 ---
 
 # Verify a governed query
 
-1. Resolve the exact dataset or subject area in the catalog and inspect its metadata. Start with the runtime-supported standard analytical query tool. Use Logical SQL when needed for the model or calculation. Source SQL can address a different schema.
-2. Define the grain, metrics, currency, and filters. Preserve unspecified dimensions at All. Sample only what is needed to explain results.
-3. For a share, calculate the denominator over all eligible rows under the same filters. Apply Top N only to the grouped result. Keep full precision until presentation.
-4. Compare the independent baseline with the rendered result. Check visible and inherited filters, row order, zero denominators, and any generated text. If values differ, inspect scope before retrying.
-5. Report the verified values and discrepancies. State when the baseline or live query could not run.
+Resolve the catalog item and describe its fields. Start with the supported analytical query tool. Use Logical SQL when required by the model or expression. Define grain, units, currency, and effective filters. Leave unspecified dimensions at All.
 
-When comparing a [shared calculation across workbooks](../../../docs/workbooks.md#reuse-a-calculation-across-workbooks), align the common data source, grouping, and filters before checking values against the baseline.
+Calculate the full filtered denominator before applying Top N to grouped results. Compare filter scope, order, metrics, zero handling, and any prose with the baseline. For a [shared calculation](../../../docs/workbooks.md#reuse-a-calculation-across-workbooks), align the source, grouping, and filters across workbooks.
 
-In the toolkit checkout, run the [offline sales pipeline demo](../../../examples/sales-pipeline/README.md#run-the-offline-demo) to verify filtered rankings and full denominators without OAC. The fixture has a second currency, closed deals, and teams outside the displayed ranks.
+Run the [offline ranking demo](../../../examples/sales-pipeline/README.md#run-the-offline-demo) for a credential-free example.

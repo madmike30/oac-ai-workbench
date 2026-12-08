@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document bulk Metadata edits and saved field readback, and streamline skill routing to the guide section needed for the task.
 - Document MCP workbook copying and verification, and shared calculations across workbooks, with synthetic examples.
 - Add catalog management and browser authoring skills and guides.
 - Document MCP dataset creation and verification, and invocation of saved OAC Data Agents from Codex with synthetic examples.
