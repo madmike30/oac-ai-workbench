@@ -67,6 +67,12 @@ Create **Open Pipeline USD** using the synthetic dataset in **Sales Pipeline Ove
 
 Under matched filters, both workbooks should show **$195,000 in North**, **$174,000 in South**, and **$0 in Central**, where an eligible opportunity has a zero amount. Compare the same regions with the [offline baseline](../examples/sales-pipeline/README.md#run-the-offline-demo). If you add a share on top of the amount, verify that its denominator includes every eligible team before the display's Top N.
 
+## Verify an existing dataset binding
+
+For an [in-place dataset edit](datasets.md#clean-up-and-order-an-existing-dataset), compare the saved workbook identity and dataset binding before and after. Open the same workbook and refresh its results. Check the Data pane in Edit for the expected fields and order. Then exercise the saved report in View. If a pane still shows the prior schema, reopen the workbook and check again. Preserve the existing binding throughout the test. [Oracle workbook dataset management](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/manage-datasets-within-workbook.html) · [Oracle workbook refresh behavior](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/refreshing-workbooks-data.html)
+
+Check each affected canvas and apply the relevant filters. Compare a known total, a representative drill, and any geographic visualizations against the baseline. A completed query can still display an error. Open error details and compare the same scope before and after. If an unfiltered query reaches a configured row limit, verify a bounded slice with equivalent filters and report the unfiltered result separately. Restore the original filter state when done. [Oracle database query limits](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acmdg/limit-number-rows-database-query.html)
+
 ## Consumer acceptance
 
 - Reopen the verified saved path and confirm canvas names, layout, units, captions, and available data.

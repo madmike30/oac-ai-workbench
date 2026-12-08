@@ -31,6 +31,26 @@ The demo reads the synthetic CSV, calculates a result for each scope, and compar
 
 In North, using only the displayed teams would give a denominator of USD 170,000. A surprise stage filter, inclusion of closed deals, or mixed currencies also changes the results.
 
+## Rehearse an in-place dataset cleanup
+
+Use the workbook and Agent from the example in an approved sandbox. For a database-backed trial, load the same synthetic CSV into an example table named `EXAMPLE_OPPORTUNITIES`. You can add a synthetic ingestion key and an empty notes field to rehearse removing unused columns. Bind a workbook copy to a dataset copy and verify that binding before editing the dataset.
+
+```sql
+SELECT
+    currency,
+    opportunity_id,
+    opportunity_stage,
+    pipeline_state,
+    sales_region,
+    sales_team,
+    pipeline_amount
+FROM example_opportunities
+```
+
+This projection orders the dimensions by business label with **Pipeline Amount** at the end. Keep **Opportunity ID** available for the workbook's distinct opportunity count, and keep **Pipeline Amount** as a sum. Apply the existing Open and USD restrictions at the same layer as before. For a geography check, an extended sandbox fixture can add an approved country name and an ISO3 enrichment. Compare both a recognized country such as Canada → CAN and an unmatched value before and after. The CSV itself has no country field.
+
+After saving the paired dataset in place, reopen the same workbook and confirm its field list, region filter, and table. With **North** selected, expect **$195,000** across **6 open opportunities**, with Atlas first at **51.28%** of the full North pipeline. Repeat with **South** for a different expected answer. Run the same scoped total in the saved Agent before and after, and test the workbook-embedded question separately if the Agent inherits the region there. The [offline demo](#run-the-offline-demo) confirms synthetic results without any OAC access. It cannot verify a live catalog binding, visualization, or Agent call.
+
 ## Compare a live result locally
 
 Use a case such as `north` from [expected.json](expected.json) as a schema example. Replace its values with the observations from the Agent. Record the effective filters after verifying inherited context, preserve row order, and use `null` for an unavailable share. Omit `totalPipeline` if the response does not expose the denominator.

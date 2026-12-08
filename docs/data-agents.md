@@ -41,6 +41,12 @@ In the May 2026 release post, see **Bind AI Agent filters to workbook parameters
 
 The [synthetic walkthrough](../examples/sales-pipeline/README.md) has cases for All, two sales regions, and a zero pipeline denominator.
 
+## Verify an Agent after a dataset edit
+
+- Confirm that the saved Agent still points to the same dataset and that its expected fields, index settings and any filter mappings are present. Inspect the saved field metadata if a visible name has a new underlying definition.
+- Use a fresh conversation to run the same scoped total before and after the edit. Compare effective filters, displayed values, and prose with an independent governed query. Include a ranking or share-of-total question when the workbook relies on that calculation. An Agent returning a response only establishes readiness.
+- Use the live MCP invocation tool when the target is eligible. Otherwise use the saved Agent in OAC. For workbook-inherited filters, test in the workbook and change the filter there without repeating the value in the question. A standalone prompt with an explicit filter exercises a different path. [Oracle workbook filter mappings](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/attach-ai-agent-configure-filter-mappings-workbook.html)
+
 ## Run a saved Agent from Codex
 
 1. **Check the saved Agent.** Confirm its source, test a simple total in OAC Preview, and use an Agent that is certified for MCP. Certification requires the relevant author permission. Invocation uses the signed-in user's Agent and data access. Oracle documents the Agents MCP tools as Limited Availability, so check that your deployment exposes them. [Create and certify an Agent](https://docs.oracle.com/en/cloud/paas/analytics-cloud/acubi/create-oracle-analytics-ai-agent.html) · [Oracle Agents MCP tools](https://community.oracle.com/products/oracleanalytics/discussion/30256/oracle-analytics-agents-mcp-tools-la)

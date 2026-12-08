@@ -5,7 +5,7 @@ description: Configure, invoke, or evaluate an OAC Data Agent, including indexin
 
 # Configure and verify a Data Agent
 
-- For field changes, check the [index and Agent inclusion](../../../docs/data-agents.md#index-and-activate-fields).
+- After a dataset edit, [retest the saved Agent against an independent query](../../../docs/data-agents.md#verify-an-agent-after-a-dataset-edit). For renamed or indexed fields, also check the [index and Agent inclusion](../../../docs/data-agents.md#index-and-activate-fields).
 - For authoring, define [question behavior](../../../docs/data-agents.md#define-question-behavior) and use the [workbook binding workflow](../../../docs/data-agents.md#bind-the-workbook-selection) to test inherited scope.
 - For external invocation, follow [Run a saved Agent from Codex](../../../docs/data-agents.md#run-a-saved-agent-from-codex).
 
